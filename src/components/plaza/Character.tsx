@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import boyBlack from "@/assets/char-boy-black.png";
 import girlBlack from "@/assets/char-girl-black.png";
 import boyWhite from "@/assets/char-boy-white.png";
@@ -6,7 +5,7 @@ import girlPink from "@/assets/char-girl-pink.png";
 
 export const SKINS = { boyBlack, girlBlack, boyWhite, girlPink } as const;
 export type Skin = keyof typeof SKINS;
-export type Action = "idle" | "walk" | "dance" | "wave";
+export type Action = "idle" | "walk" | "wave";
 
 const HIP = 0.63;
 
@@ -50,29 +49,4 @@ export function Character({ skin, x, y, action = "idle", facing = "right", selec
       </div>
     </div>
   );
-}
-
-/** Moves a character toward a target at constant speed (% per second). */
-export function useWalker(start: { x: number; y: number }, speed = 18) {
-  const [pos, setPos] = useState(start);
-  const [target, setTarget] = useState(start);
-  const [facing, setFacing] = useState<"left" | "right">("right");
-  const posRef = useRef(start);
-  useEffect(() => {
-    let raf = 0, last = performance.now();
-    const step = (t: number) => {
-      const dt = (t - last) / 1000; last = t;
-      const p = posRef.current, dx = target.x - p.x, dy = target.y - p.y, d = Math.hypot(dx, dy);
-      if (d < 0.3) { posRef.current = target; setPos(target); return; }
-      const m = Math.min(d, speed * dt);
-      posRef.current = { x: p.x + (dx / d) * m, y: p.y + (dy / d) * m };
-      setPos(posRef.current);
-      raf = requestAnimationFrame(step);
-    };
-    if (target.x !== posRef.current.x) setFacing(target.x < posRef.current.x ? "left" : "right");
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [target, speed]);
-  const moving = Math.hypot(target.x - pos.x, target.y - pos.y) > 0.3;
-  return { pos, moving, facing, walkTo: (x: number, y: number) => setTarget({ x, y }) };
 }

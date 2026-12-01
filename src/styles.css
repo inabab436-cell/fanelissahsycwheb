@@ -162,7 +162,6 @@
 @keyframes plaza-torso-walk { 0%,50%,100% { transform: rotate(2deg); } 25%,75% { transform: rotate(-1deg) translateY(-1%); } }
 @keyframes plaza-step-l { 0%,100% { transform: rotate(14deg); } 50% { transform: rotate(-14deg); } }
 @keyframes plaza-step-r { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
-@keyframes plaza-dance { 0%,100% { transform: translateY(0) rotate(-6deg); } 25%,75% { transform: translateY(-10%) rotate(0); } 50% { transform: translateY(0) rotate(6deg); } }
 @keyframes plaza-wave { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes plaza-ring { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
 .plaza-idle { animation: plaza-sway 4s ease-in-out infinite; }
@@ -171,9 +170,6 @@
 .plaza-walk .plaza-torso { animation: plaza-torso-walk 0.6s ease-in-out infinite; }
 .plaza-walk .plaza-leg-l { animation: plaza-step-l 0.6s ease-in-out infinite; }
 .plaza-walk .plaza-leg-r { animation: plaza-step-r 0.6s ease-in-out infinite; }
-.plaza-dance { animation: plaza-dance 0.8s ease-in-out infinite; }
-.plaza-dance .plaza-leg-l { animation: plaza-step-l 0.8s ease-in-out infinite; }
-.plaza-dance .plaza-leg-r { animation: plaza-step-r 0.8s ease-in-out infinite; }
 .plaza-wave .plaza-torso { animation: plaza-wave 0.9s ease-in-out infinite; }
 .plaza-ring { border: 3px solid var(--plaza-glow); box-shadow: 0 0 12px var(--plaza-glow); animation: plaza-ring 1.5s ease-in-out infinite; }
 :root { --plaza-glow: oklch(0.72 0.17 255); }
