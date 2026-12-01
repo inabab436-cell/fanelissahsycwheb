@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import landscape from "@/assets/plaza-landscape.jpg";
-import portrait from "@/assets/plaza-portrait.jpg";
+import landscape from "@/assets/plaza-landscape-clear.jpg";
+import portrait from "@/assets/plaza-portrait-clear.jpg";
 import { Character } from "@/components/plaza/Character";
 import { useCrowd, type Agent } from "@/components/plaza/useCrowd";
 

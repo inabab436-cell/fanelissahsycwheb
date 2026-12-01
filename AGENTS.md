@@ -29,5 +29,5 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Plaza scene: src/routes/index.tsx swaps plaza-landscape/plaza-portrait by orientation; add characters inside #characters-layer and HUD inside #ui-layer. Why: keeps the background separate from future content.
+- Plaza scene: src/routes/index.tsx swaps plaza-landscape-clear/plaza-portrait-clear by orientation; add characters inside #characters-layer and HUD inside #ui-layer. Why: keeps the background separate from future content.
 - Characters: 2D transparent sprites + CSS keyframe actions (idle/walk/wave) in src/components/plaza/Character.tsx; movement and look-at in useCrowd.ts; characters never push each other (others are real users), overlap is handled by depth layering (zIndex from y), positioned in % with depth scaling. Why: user wants non-3D, animation-ready characters.
