@@ -174,18 +174,14 @@
 .plaza-ring { border: 3px solid var(--plaza-glow); box-shadow: 0 0 12px var(--plaza-glow); animation: plaza-ring 1.5s ease-in-out infinite; }
 :root { --plaza-glow: oklch(0.72 0.17 255); }
 
-/* Pearl, moonlight and rose identity. Original photos are separate from the environment. */
-:root {
-  --plaza-night: oklch(0.27 0.045 230);
-  --plaza-pearl: oklch(0.98 0.008 230);
-  --plaza-rose: oklch(0.86 0.05 10);
-  --plaza-title-shadow: 0 2px 6px var(--plaza-night), 0 0 18px var(--plaza-night);
-}
-.plaza-viewport { background: var(--plaza-night); touch-action: none; }
-.elissa-name { font-family: "Cinzel", serif; font-size: 48px; font-weight: 700; line-height: 1.1; letter-spacing: 0; color: var(--plaza-pearl); text-shadow: var(--plaza-title-shadow); margin: 0; }
-.elissa-album { font-family: "Cinzel", serif; font-size: 24px; font-weight: 700; letter-spacing: 0; color: var(--plaza-rose); text-shadow: var(--plaza-title-shadow); margin: 0; }
-.plaza-camera-controls { color: var(--plaza-pearl); background: color-mix(in oklab, var(--plaza-night) 85%, transparent); border: 1px solid color-mix(in oklab, var(--plaza-pearl) 35%, transparent); border-radius: 8px; padding: 4px; backdrop-filter: blur(10px); }
-.plaza-camera-controls button { color: inherit; }
-.plaza-camera-controls button:hover { background: color-mix(in oklab, var(--plaza-pearl) 20%, transparent); }
-@media (max-width: 600px) { .elissa-name { font-size: 36px; } .elissa-album { font-size: 18px; } }
-@media (prefers-reduced-motion: reduce) { .plaza-idle, .plaza-torso, .plaza-leg-l, .plaza-leg-r, .plaza-ring { animation: none !important; } }
+/* Elissa identity: champagne gold title over the night sky */
+:root { --elissa-gold: oklch(0.86 0.12 85); --elissa-gold-deep: oklch(0.68 0.13 70); --elissa-glow: oklch(0.9 0.1 85 / 0.55); }
+@keyframes elissa-shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.elissa-title { line-height: 1; white-space: nowrap; }
+.elissa-name { font-family: "Great Vibes", cursive; font-size: clamp(3rem, 11vmin, 7rem);
+  background: linear-gradient(100deg, var(--elissa-gold-deep), var(--elissa-gold), oklch(0.97 0.04 90), var(--elissa-gold), var(--elissa-gold-deep));
+  background-size: 250% 100%; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 14px var(--elissa-glow)); animation: elissa-shimmer 6s ease-in-out infinite; padding: 0 0.2em; }
+.elissa-album { font-family: "Cinzel", serif; font-weight: 700; font-size: clamp(0.8rem, 2.6vmin, 1.4rem); letter-spacing: 0.5em; margin-top: 0.1em;
+  color: var(--elissa-gold); text-shadow: 0 0 10px var(--elissa-glow); padding-left: 0.5em; }
+@media (prefers-reduced-motion: reduce) { .elissa-name { animation: none; } }
