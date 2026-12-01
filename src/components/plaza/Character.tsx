@@ -8,6 +8,8 @@ export const SKINS = { boyBlack, girlBlack, boyWhite, girlPink } as const;
 export type Skin = keyof typeof SKINS;
 export type Action = "idle" | "walk" | "dance" | "wave";
 
+const HIP = 0.63;
+
 export type CharacterProps = {
   skin: Skin;
   /** Position in % of the scene (feet point). */
@@ -17,7 +19,7 @@ export type CharacterProps = {
   facing?: "left" | "right";
   selected?: boolean;
   name?: string;
-  bubble?: string;
+  bubble?: string | undefined;
 };
 
 /** 2D sprite character animated with CSS (no 3D). Size scales with depth (y). */
@@ -35,14 +37,16 @@ export function Character({ skin, x, y, action = "idle", facing = "right", selec
       )}
       {selected && <div className="plaza-ring absolute left-1/2 top-full h-[22%] w-[140%] -translate-x-1/2 -translate-y-1/2 rounded-[50%]" />}
       <div className="absolute left-1/2 top-full h-[8%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-foreground/30 blur-[2px]" />
-      <div className={`plaza-${action} h-full origin-bottom`}>
-        <img
-          src={SKINS[skin]}
-          alt={name ?? skin}
-          draggable={false}
-          className="h-full w-auto max-w-none select-none"
-          style={{ transform: facing === "left" ? "scaleX(-1)" : undefined }}
-        />
+      <div className="h-full" style={{ transform: facing === "left" ? "scaleX(-1)" : undefined }}>
+        <div className={`plaza-${action} relative h-full origin-bottom`} style={{ animationDelay: `${-((x * 7 + y * 3) % 10) / 4}s` }}>
+          {/* Cutout rig: same sprite sliced into torso + two legs */}
+          <img src={SKINS[skin]} alt="" aria-hidden draggable={false} className="plaza-leg-l absolute inset-0 h-full w-auto max-w-none select-none"
+            style={{ clipPath: `polygon(0 ${HIP * 100}%, 50% ${HIP * 100}%, 50% 100%, 0 100%)`, transformOrigin: `38% ${HIP * 100}%` }} />
+          <img src={SKINS[skin]} alt="" aria-hidden draggable={false} className="plaza-leg-r absolute inset-0 h-full w-auto max-w-none select-none"
+            style={{ clipPath: `polygon(50% ${HIP * 100}%, 100% ${HIP * 100}%, 100% 100%, 50% 100%)`, transformOrigin: `62% ${HIP * 100}%` }} />
+          <img src={SKINS[skin]} alt={name ?? skin} draggable={false} className="plaza-torso relative h-full w-auto max-w-none select-none"
+            style={{ clipPath: `inset(0 0 ${(1 - HIP - 0.02) * 100}% 0)`, transformOrigin: `50% ${HIP * 100}%` }} />
+        </div>
       </div>
     </div>
   );
