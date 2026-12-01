@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Plaza scene: src/routes/index.tsx swaps plaza-landscape/plaza-portrait by orientation; add characters inside #characters-layer and HUD inside #ui-layer. Why: keeps the background separate from future content.

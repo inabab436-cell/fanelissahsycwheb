@@ -1,23 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
+import landscape from "@/assets/plaza-landscape.jpg";
+import portrait from "@/assets/plaza-portrait.jpg";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: "Fan Plaza" }, { name: "description", content: "Fan plaza" }] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="relative h-dvh w-full overflow-hidden bg-background">
+      <picture>
+        <source media="(orientation: portrait)" srcSet={portrait} />
+        <img src={landscape} alt="Fan plaza" className="absolute inset-0 h-full w-full object-cover" />
+      </picture>
+      {/* Characters layer: position avatars here with absolute % coordinates */}
+      <div id="characters-layer" className="absolute inset-0" />
+      {/* UI layer: HUD, chat, buttons */}
+      <div id="ui-layer" className="pointer-events-none absolute inset-0" />
+    </main>
   );
 }
