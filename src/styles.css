@@ -174,14 +174,18 @@
 .plaza-ring { border: 3px solid var(--plaza-glow); box-shadow: 0 0 12px var(--plaza-glow); animation: plaza-ring 1.5s ease-in-out infinite; }
 :root { --plaza-glow: oklch(0.72 0.17 255); }
 
-/* Elissa identity: champagne gold title over the night sky */
-:root { --elissa-gold: oklch(0.86 0.12 85); --elissa-gold-deep: oklch(0.68 0.13 70); --elissa-glow: oklch(0.9 0.1 85 / 0.55); }
-@keyframes elissa-shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-.elissa-title { line-height: 1; white-space: nowrap; }
-.elissa-name { font-family: "Great Vibes", cursive; font-size: clamp(3rem, 11vmin, 7rem);
-  background: linear-gradient(100deg, var(--elissa-gold-deep), var(--elissa-gold), oklch(0.97 0.04 90), var(--elissa-gold), var(--elissa-gold-deep));
-  background-size: 250% 100%; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 14px var(--elissa-glow)); animation: elissa-shimmer 6s ease-in-out infinite; padding: 0 0.2em; }
-.elissa-album { font-family: "Cinzel", serif; font-weight: 700; font-size: clamp(0.8rem, 2.6vmin, 1.4rem); letter-spacing: 0.5em; margin-top: 0.1em;
-  color: var(--elissa-gold); text-shadow: 0 0 10px var(--elissa-glow); padding-left: 0.5em; }
-@media (prefers-reduced-motion: reduce) { .elissa-name { animation: none; } }
+/* Elissa identity: moonlit pearl, sea teal and dusty rose (no gold) */
+:root { --elissa-pearl: oklch(0.98 0.01 300); --elissa-teal: oklch(0.78 0.09 200); --elissa-glow: oklch(0.85 0.08 210 / 0.6); }
+.plaza-camera { transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); will-change: translate; }
+.elissa-title { line-height: 1; white-space: nowrap; z-index: 1; }
+.elissa-name { font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(2.2rem, 7.5vh, 4.5rem); letter-spacing: 0.04em;
+  color: var(--elissa-pearl); text-shadow: 0 2px 12px oklch(0.2 0.05 260 / 0.7), 0 0 24px var(--elissa-glow); }
+.elissa-album { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: clamp(0.8rem, 2.4vh, 1.25rem); letter-spacing: 0.35em; margin-top: 0.35em;
+  color: var(--elissa-teal); text-shadow: 0 1px 6px oklch(0.2 0.05 260 / 0.8); padding-left: 0.35em; }
+.elissa-piece { filter: drop-shadow(0 0 18px var(--elissa-glow)) saturate(1.02); }
+.elissa-piece img, .elissa-reflect img { display: block; }
+.elissa-moon { border-radius: 50%; overflow: hidden; mask-image: radial-gradient(circle, #000 58%, transparent 71%); }
+.elissa-arch { border-radius: 999px 999px 0 0; overflow: hidden; mask-image: linear-gradient(#000 80%, transparent); }
+.elissa-slice { clip-path: polygon(18% 0, 100% 4%, 82% 100%, 0 96%); mask-image: linear-gradient(#000 82%, transparent); }
+.elissa-wave { clip-path: polygon(0 12%, 12% 4%, 25% 10%, 38% 2%, 50% 8%, 62% 0, 75% 7%, 88% 1%, 100% 9%, 100% 100%, 0 100%); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(#000 78%, transparent); mask-composite: intersect; }
+.elissa-reflect { transform: scaleY(-1); opacity: 0.16; filter: blur(2px); mask-image: linear-gradient(to top, #000, transparent 85%); clip-path: none; border-radius: 0; }
