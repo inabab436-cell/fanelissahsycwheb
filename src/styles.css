@@ -180,7 +180,6 @@
   --plaza-pearl: oklch(0.98 0.008 230);
   --plaza-rose: oklch(0.86 0.05 10);
   --plaza-title-shadow: 0 2px 6px var(--plaza-night), 0 0 18px var(--plaza-night);
-  --plaza-photo-shadow: 0 5px 16px color-mix(in oklab, var(--plaza-night) 35%, transparent);
 }
 .plaza-viewport { background: var(--plaza-night); touch-action: none; }
 .elissa-name { font-family: "Cinzel", serif; font-size: 48px; font-weight: 700; line-height: 1.1; letter-spacing: 0; color: var(--plaza-pearl); text-shadow: var(--plaza-title-shadow); margin: 0; }
@@ -188,15 +187,5 @@
 .plaza-camera-controls { color: var(--plaza-pearl); background: color-mix(in oklab, var(--plaza-night) 85%, transparent); border: 1px solid color-mix(in oklab, var(--plaza-pearl) 35%, transparent); border-radius: 8px; padding: 4px; backdrop-filter: blur(10px); }
 .plaza-camera-controls button { color: inherit; }
 .plaza-camera-controls button:hover { background: color-mix(in oklab, var(--plaza-pearl) 20%, transparent); }
-.plaza-photo { position: absolute; overflow: hidden; filter: drop-shadow(var(--plaza-photo-shadow)); }
-.plaza-photo img { height: 100%; width: 100%; object-fit: cover; user-select: none; }
-.plaza-photo-close { left: 0.8%; top: 31%; width: 10%; height: 28%; clip-path: polygon(0 3%,100% 0,100% 87%,0 100%); }
-.plaza-photo-close img { object-position: 55% center; }
-.plaza-photo-red { left: 18%; top: 27%; width: 13.4%; height: 26%; clip-path: polygon(0 0,100% 4%,100% 100%,0 94%); }
-.plaza-photo-red img { object-position: 70% 65%; }
-.plaza-photo-rose { left: 40%; top: 10%; width: 20%; height: 19%; border-radius: 50% 50% 4% 4% / 65% 65% 4% 4%; mask-image: linear-gradient(to bottom, var(--plaza-night) 84%, transparent); }
-.plaza-photo-sea { left: 68%; top: 27%; width: 13.4%; height: 26%; clip-path: polygon(0 4%,100% 0,100% 94%,0 100%); }
-.plaza-photo-sea img { object-position: 48% center; }
-.plaza-photo-black { left: 89.2%; top: 31%; width: 10%; height: 28%; clip-path: polygon(0 0,100% 3%,100% 100%,0 87%); }
 @media (max-width: 600px) { .elissa-name { font-size: 36px; } .elissa-album { font-size: 18px; } }
 @media (prefers-reduced-motion: reduce) { .plaza-idle, .plaza-torso, .plaza-leg-l, .plaza-leg-r, .plaza-ring { animation: none !important; } }

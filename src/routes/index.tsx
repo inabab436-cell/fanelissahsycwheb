@@ -2,9 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { TransformComponent, TransformWrapper, type ReactZoomPanPinchRef } from "react-zoom-pan-pinch";
 import { Focus, Minus, Plus } from "lucide-react";
-import panorama from "@/assets/plaza-pearl-panorama.png.asset.json";
+import panorama from "@/assets/plaza-elissa-cartoon-panorama.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { PhotoDecor } from "@/components/plaza/PhotoDecor";
 import { floorPoint, followPosition } from "@/components/plaza/camera";
 import { Character } from "@/components/plaza/Character";
 import { useCrowd, type Agent } from "@/components/plaza/useCrowd";
@@ -56,8 +55,7 @@ function Index() {
         onPanningStart={() => setFollowing(false)} onPinchStart={() => setFollowing(false)} onWheelStart={() => setFollowing(false)}>
         <TransformComponent wrapperStyle={{ width: "100%", height: "100%" }} contentStyle={{ width: worldWidth, height: worldHeight }}>
           <div className="relative h-full w-full" id="plaza-world">
-          <img src={panorama.url} alt="ساحة إليسا اللؤلؤية أمام البحر" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none" />
-          <PhotoDecor />
+          <img src={panorama.url} alt="ساحة إليسا مع رسومات كرتونية لها على الجدران" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none" />
       <div
         id="characters-layer"
         className="absolute inset-0"

@@ -30,5 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Plaza scene: use one aspect-preserved panorama inside react-zoom-pan-pinch; background, photo decor and #characters-layer move together, while #ui-layer stays fixed. Why: camera movement must not detach the characters or alter the scene perspective.
-- Photo decoration uses original CDN asset pointers and CSS crops, separate from the clean background. Why: preserves the artist's features and allows future replacements without regenerating portraits.
+- Artist imagery is painted into the panorama background as cartoon artwork, not overlaid photos. Why: user wants the portraits integrated in the original cartoon style.
 - Characters: 2D transparent sprites + CSS keyframe actions (idle/walk/wave) in src/components/plaza/Character.tsx; movement and look-at in useCrowd.ts; characters never push each other (others are real users), overlap is handled by depth layering (zIndex from y), positioned in % with depth scaling. Why: user wants non-3D, animation-ready characters.
