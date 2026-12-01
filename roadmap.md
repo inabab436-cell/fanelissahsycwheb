@@ -1,0 +1,3 @@
+- [x] Replace the old painted portraits with all five new, unaltered photos.
+- [x] Add a panoramic camera with drag, pinch, zoom and player-follow.
+- [x] Separate and restyle Elissa and Album 14; verify mobile and desktop.
