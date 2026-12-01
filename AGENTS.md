@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Plaza scene: src/routes/index.tsx swaps plaza-landscape/plaza-portrait by orientation; add characters inside #characters-layer and HUD inside #ui-layer. Why: keeps the background separate from future content.
+- Characters: 2D transparent sprites + CSS keyframe actions (idle/walk/dance/wave) in src/components/plaza/Character.tsx, positioned in % with depth scaling. Why: user wants non-3D, animation-ready characters.
