@@ -173,3 +173,15 @@
 .plaza-wave .plaza-torso { animation: plaza-wave 0.9s ease-in-out infinite; }
 .plaza-ring { border: 3px solid var(--plaza-glow); box-shadow: 0 0 12px var(--plaza-glow); animation: plaza-ring 1.5s ease-in-out infinite; }
 :root { --plaza-glow: oklch(0.72 0.17 255); }
+
+/* Elissa identity: champagne gold title over the night sky */
+:root { --elissa-gold: oklch(0.86 0.12 85); --elissa-gold-deep: oklch(0.68 0.13 70); --elissa-glow: oklch(0.9 0.1 85 / 0.55); }
+@keyframes elissa-shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.elissa-title { line-height: 1; white-space: nowrap; }
+.elissa-name { font-family: "Great Vibes", cursive; font-size: clamp(3rem, 11vmin, 7rem);
+  background: linear-gradient(100deg, var(--elissa-gold-deep), var(--elissa-gold), oklch(0.97 0.04 90), var(--elissa-gold), var(--elissa-gold-deep));
+  background-size: 250% 100%; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 14px var(--elissa-glow)); animation: elissa-shimmer 6s ease-in-out infinite; padding: 0 0.2em; }
+.elissa-album { font-family: "Cinzel", serif; font-weight: 700; font-size: clamp(0.8rem, 2.6vmin, 1.4rem); letter-spacing: 0.5em; margin-top: 0.1em;
+  color: var(--elissa-gold); text-shadow: 0 0 10px var(--elissa-glow); padding-left: 0.5em; }
+@media (prefers-reduced-motion: reduce) { .elissa-name { animation: none; } }

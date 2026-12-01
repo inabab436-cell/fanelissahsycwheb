@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import landscape from "@/assets/plaza-landscape-clear.jpg";
-import portrait from "@/assets/plaza-portrait-clear.jpg";
+import landscape from "@/assets/plaza-elissa-landscape.jpg";
+import portrait from "@/assets/plaza-elissa-portrait.jpg";
 import { Character } from "@/components/plaza/Character";
 import { useCrowd, type Agent } from "@/components/plaza/useCrowd";
 
@@ -15,7 +15,7 @@ const START: Agent[] = [
 ];
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Fan Plaza" }, { name: "description", content: "Fan plaza" }] }),
+  head: () => ({ meta: [{ title: "Elissa Fan Plaza — Album 14" }, { name: "description", content: "The virtual fan plaza of Elissa, celebrating Album 14." }, { property: "og:title", content: "Elissa Fan Plaza — Album 14" }, { property: "og:description", content: "The virtual fan plaza of Elissa, celebrating Album 14." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Index,
 });
 
@@ -42,7 +42,12 @@ function Index() {
             action={p.moving ? "walk" : p.bubble ? "wave" : "idle"} selected={p.id === "me"} bubble={p.bubble} />
         ))}
       </div>
-      <div id="ui-layer" className="pointer-events-none absolute inset-0" />
+      <div id="ui-layer" className="pointer-events-none absolute inset-0">
+        <h1 className="elissa-title absolute left-1/2 top-[1.5%] -translate-x-1/2 text-center">
+          <span className="elissa-name block">Elissa</span>
+          <span className="elissa-album block">Album 14</span>
+        </h1>
+      </div>
     </main>
   );
 }
