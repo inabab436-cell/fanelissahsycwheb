@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import pano from "@/assets/plaza-elissa-pano.jpg";
-import { ElissaGallery, WORLD_RATIO } from "@/components/plaza/ElissaGallery";
+import landscape from "@/assets/plaza-elissa-landscape.jpg";
+import portrait from "@/assets/plaza-elissa-portrait.jpg";
 import { Character } from "@/components/plaza/Character";
 import { useCrowd, type Agent } from "@/components/plaza/useCrowd";
 
@@ -21,18 +21,12 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { agents, walkTo } = useCrowd(START);
-  const me = agents.find((p) => p.id === "me")!;
-  // Camera: the world is wider than the screen and pans to keep the player centred.
-  const cam = `clamp(calc(100vw - 100%), calc(50vw - ${me.x}%), 0px)`;
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-background">
-      <div id="world" className="plaza-camera absolute inset-y-0 left-0" style={{ width: `max(100vw, ${WORLD_RATIO * 100}dvh)`, translate: `${cam} 0` }}>
-      <img src={pano} alt="Elissa fan plaza by the sea" className="absolute inset-0 h-full w-full object-cover" />
-      <ElissaGallery />
-      <h1 className="elissa-title pointer-events-none absolute left-1/2 top-[1.5%] -translate-x-1/2 text-center">
-        <span className="elissa-name block">Elissa</span>
-        <span className="elissa-album block">Album 14</span>
-      </h1>
+      <picture>
+        <source media="(orientation: portrait)" srcSet={portrait} />
+        <img src={landscape} alt="Fan plaza" className="absolute inset-0 h-full w-full object-cover" />
+      </picture>
       {/* Characters layer: tap the floor to walk */}
       <div
         id="characters-layer"
@@ -40,7 +34,7 @@ function Index() {
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           const x = ((e.clientX - r.left) / r.width) * 100, y = ((e.clientY - r.top) / r.height) * 100;
-          if (y > 46) walkTo(x, y);
+          if (y > 25) walkTo(x, y);
         }}
       >
         {agents.map((p) => (
@@ -48,8 +42,12 @@ function Index() {
             action={p.moving ? "walk" : p.bubble ? "wave" : "idle"} selected={p.id === "me"} bubble={p.bubble} />
         ))}
       </div>
+      <div id="ui-layer" className="pointer-events-none absolute inset-0">
+        <h1 className="elissa-title absolute left-1/2 top-[1.5%] -translate-x-1/2 text-center">
+          <span className="elissa-name block">Elissa</span>
+          <span className="elissa-album block">Album 14</span>
+        </h1>
       </div>
-      <div id="ui-layer" className="pointer-events-none absolute inset-0" />
     </main>
   );
 }
